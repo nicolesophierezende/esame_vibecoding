@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="it" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alla Brasiliana – Menu</title>
+  <link rel="icon" href="images/logoallabrasiliana.jpeg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- ============ TOP BAR ============ -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo"><img src="images/logoallabrasiliana.jpeg" alt="Alla Brasiliana" /></div>
+        <div class="brand-text">
+          <strong>Alla Brasiliana</strong>
+          <span data-t="brandSubtitle"></span>
+        </div>
+      </div>
+
+      <button class="table-pill" id="tableBtn" type="button">
+        <span data-t="table"></span> <b id="tableNumber">--</b>
+      </button>
+
+      <label class="search">
+        <span class="icon" data-icon="search"></span>
+        <input id="searchInput" type="search" autocomplete="off" />
+        <button class="search-clear" id="searchClear" type="button" hidden aria-label="Clear">
+          <span class="icon" data-icon="x"></span>
+        </button>
+      </label>
+
+      <div class="top-actions">
+        <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
+          <button type="button" data-lang="it">IT</button>
+          <button type="button" data-lang="pt">PT</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+        <button class="icon-btn" id="themeBtn" type="button"><span class="icon" data-icon="sun"></span></button>
+        <button class="action-btn" id="waiterBtn" type="button">
+          <span class="icon" data-icon="bell"></span><span data-t="callWaiter"></span>
+        </button>
+        <button class="action-btn" id="billBtn" type="button">
+          <span class="icon" data-icon="receipt"></span><span data-t="bill"></span>
+        </button>
+        <button class="action-btn action-primary" id="cartBtn" type="button">
+          <span class="icon" data-icon="bag"></span><span data-t="bag"></span>
+          <span class="badge" id="cartBadge" hidden>0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ============ SIDEBAR ============ -->
+    <nav class="sidebar" id="sidebar"></nav>
+
+    <!-- ============ MAIN ============ -->
+    <main class="main" id="main">
+      <section class="hero" id="hero"></section>
+      <section class="grid" id="grid"></section>
+    </main>
+  </div>
+
+  <!-- ============ CART DRAWER ============ -->
+  <div class="overlay" id="cartOverlay" hidden>
+    <aside class="drawer" role="dialog" aria-modal="true">
+      <div class="drawer-head">
+        <h2><span class="icon" data-icon="bag"></span><span data-t="cartTitle"></span></h2>
+        <button class="icon-btn" data-close type="button"><span class="icon" data-icon="x"></span></button>
+      </div>
+      <div class="drawer-body" id="cartBody"></div>
+      <div class="drawer-foot" id="cartFoot"></div>
+    </aside>
+  </div>
+
+  <!-- ============ CUSTOMIZE MODAL ============ -->
+  <div class="overlay center" id="customizeOverlay" hidden>
+    <div class="modal" id="customizeModal" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <!-- ============ BILL MODAL ============ -->
+  <div class="overlay center" id="billOverlay" hidden>
+    <div class="modal modal-wide" id="billModal" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <!-- ============ TABLE SETUP (tap the table badge; manager login required) ============ -->
+  <div class="overlay center" id="setupOverlay" hidden>
+    <div class="modal" id="setupModal" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <!-- ============ TOAST ============ -->
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="vendor/jsQR.js"></script>
+  <script src="common.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

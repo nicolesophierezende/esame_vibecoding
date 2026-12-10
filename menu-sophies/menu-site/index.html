@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="it" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- shared files (menu, photos, font, base style) come from ../menu-web, served at the root -->
+  <base href="/" />
+  <title>Sophie's – Family Recipes</title>
+  <meta name="description" content="Sophie's Family Recipes – cucina di casa tra Italia e Brasile. Menu, asporto e prenotazioni online." />
+  <link rel="icon" href="images/logo-mark.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="online/site.css" />
+</head>
+<body class="site">
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="online/#top">
+        <div class="brand-logo"><img src="images/logo-mark.png" alt="Sophie's" /></div>
+        <div class="brand-text"><strong>Sophie’s</strong><span data-t="brandSubtitle"></span></div>
+      </a>
+      <nav class="site-nav">
+        <a href="online/#menu" data-t="navMenu"></a>
+        <a href="online/#how" data-t="navHow"></a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
+          <button type="button" data-lang="it">IT</button>
+          <button type="button" data-lang="pt">PT</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+        <button class="icon-btn" id="themeBtn" type="button"></button>
+        <button class="action-btn" id="ordersBtn" type="button" hidden>
+          <span class="icon" data-icon="receipt"></span><span data-t="myOrders"></span>
+          <span class="badge warn" id="ordersBadge" hidden>!</span>
+        </button>
+        <button class="action-btn" id="accountBtn" type="button"></button>
+        <button class="action-btn action-primary" id="cartBtn" type="button">
+          <span class="icon" data-icon="bag"></span><span data-t="bag"></span>
+          <span class="badge" id="cartBadge" hidden>0</span>
+        </button>
+      </div>
+    </div>
+    <div class="pending-banner" id="pendingBanner" hidden></div>
+  </header>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="wrap">
+      <div class="site-hero">
+        <div class="site-hero-bg">
+          <img src="images/pizzas/margueritabrasiliana.jpeg" alt="" />
+          <img src="images/pratosprincipais/lasanhabolonhesaabrasiliana.png" alt="" />
+          <img src="images/sobremesa/tiramisu.webp" alt="" />
+        </div>
+        <div class="hero-stripe"></div>
+        <div class="site-hero-content">
+          <span class="hero-meta" data-t="heroKicker"></span>
+          <h1 data-t="heroTitle"></h1>
+          <p data-t="heroText"></p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="online/#menu"><span data-t="heroMenuBtn"></span></a>
+            <button class="btn btn-primary" id="heroOrderBtn" type="button"><span class="icon" data-icon="bag"></span><span data-t="heroOrderBtn"></span></button>
+          </div>
+          <p class="hours" id="hoursLabel"></p>
+        </div>
+        <div class="site-hero-logo"><img src="images/logo-sophies.jpeg" alt="Sophie's Family Recipes" /></div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="wrap how" id="how">
+      <h2 class="block-title" data-t="howTitle"></h2>
+      <div class="steps">
+        <div class="step"><span class="step-n">1</span><span class="icon" data-icon="utensils"></span><h3 data-t="step1T"></h3><p data-t="step1D"></p></div>
+        <div class="step"><span class="step-n">2</span><span class="icon" data-icon="bag"></span><h3 data-t="step2T"></h3><p data-t="step2D"></p></div>
+        <div class="step"><span class="step-n">3</span><span class="icon" data-icon="chef"></span><h3 data-t="step3T"></h3><p data-t="step3D"></p></div>
+      </div>
+    </section>
+
+    <!-- ============ MENU ============ -->
+    <section class="wrap menu-block" id="menu">
+      <div class="menu-head">
+        <div>
+          <h2 class="block-title" data-t="menuTitle"></h2>
+          <p class="muted" data-t="menuSub"></p>
+        </div>
+        <label class="search">
+          <span class="icon" data-icon="search"></span>
+          <input id="searchInput" type="search" autocomplete="off" />
+          <button class="search-clear" id="searchClear" type="button" hidden aria-label="Clear"><span class="icon" data-icon="x"></span></button>
+        </label>
+      </div>
+      <nav class="cat-nav" id="catNav"></nav>
+      <div id="menuSections"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="brand">
+        <div class="brand-logo"><img src="images/logo-mark.png" alt="" /></div>
+        <div class="brand-text"><strong>Sophie’s</strong><span data-t="brandSubtitle"></span></div>
+      </div>
+      <p data-t="footerTagline"></p>
+      <p class="muted" id="footerHours"></p>
+    </div>
+  </footer>
+
+  <!-- ============ OVERLAYS ============ -->
+  <div class="overlay" id="cartOverlay" hidden>
+    <aside class="drawer" role="dialog" aria-modal="true">
+      <div class="drawer-head">
+        <h2><span class="icon" data-icon="bag"></span><span data-t="cartTitle"></span></h2>
+        <button class="icon-btn" data-close type="button"><span class="icon" data-icon="x"></span></button>
+      </div>
+      <div class="drawer-body" id="cartBody"></div>
+      <div class="drawer-foot" id="cartFoot"></div>
+    </aside>
+  </div>
+
+  <div class="overlay" id="ordersOverlay" hidden>
+    <aside class="drawer" role="dialog" aria-modal="true">
+      <div class="drawer-head">
+        <h2><span class="icon" data-icon="receipt"></span><span data-t="myOrdersTitle"></span></h2>
+        <button class="icon-btn" data-close type="button"><span class="icon" data-icon="x"></span></button>
+      </div>
+      <div class="drawer-body" id="ordersBody"></div>
+    </aside>
+  </div>
+
+  <div class="overlay center" id="customizeOverlay" hidden>
+    <div class="modal" id="customizeModal" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <div class="overlay center" id="authOverlay" hidden>
+    <div class="modal" id="authModal" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <div class="overlay center" id="checkoutOverlay" hidden>
+    <div class="modal modal-wide" id="checkoutModal" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="common.js"></script>
+  <script src="online/site-texts.js"></script>
+  <script src="online/site.js"></script>
+</body>
+</html>

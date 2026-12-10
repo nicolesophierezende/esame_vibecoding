@@ -1,0 +1,15 @@
+{
+  "name": "sophies-menu-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Backend for the Sophie's menu, website accounts, orders and staff screens",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.8.1"
+  },
+  "engines": { "node": ">=18" }
+}

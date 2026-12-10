@@ -1,0 +1,22 @@
+# dependencies / builds
+node_modules/
+dist/
+
+# server runtime data: staff password hashes, orders, tablet links
+menu-server/data/
+# HTTPS certificates (private key)
+menu-server/certs/
+*.pem
+
+# environment / local settings
+.env
+.env.*
+.claude/settings.local.json
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.log
+*.tmp

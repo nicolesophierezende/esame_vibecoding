@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="it" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alla Brasiliana – Card QR</title>
+  <link rel="icon" href="images/logoallabrasiliana.jpeg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="cards-page">
+  <header class="cards-toolbar">
+    <div class="brand">
+      <div class="brand-logo"><img src="images/logoallabrasiliana.jpeg" alt=""></div>
+      <div class="brand-text"><strong data-t="cardsTitle"></strong><span data-t="cardsSub"></span></div>
+    </div>
+    <form id="rangeForm" class="cards-range">
+      <label><span data-t="cardsFrom"></span><input id="from" type="number" min="1" max="999" value="1"></label>
+      <label><span data-t="cardsTo"></span><input id="to" type="number" min="1" max="999" value="12"></label>
+      <button class="btn btn-gold" type="button" id="printBtn"></button>
+    </form>
+  </header>
+  <main id="sheet" class="cards-sheet"></main>
+
+  <script src="data.js"></script>
+  <script src="vendor/qrcode.js"></script>
+  <script src="common.js"></script>
+  <script src="cards.js"></script>
+</body>
+</html>
